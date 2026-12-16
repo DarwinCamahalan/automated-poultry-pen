@@ -30,6 +30,8 @@ export interface CapturedImage {
   fileName: string;
   day: number;
   time: string;
+  /** true when url points at a copy recovered from the README rather than at the bucket. */
+  recovered?: boolean;
 }
 
 /**

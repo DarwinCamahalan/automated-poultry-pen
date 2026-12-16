@@ -28,8 +28,11 @@ export function ImageGallery() {
   const visible = images.slice((page - 1) * PER_PAGE, page * PER_PAGE);
   // The bucket still lists what the pen captured, but this project is on the no-cost plan that
   // Cloud Storage for Firebase stopped serving files on, so the pictures themselves are refused.
-  // The capture record is real, so it is shown with the reason the pictures are missing.
-  const withheld = state === "ready" && images.length > 0 && images.every((image) => image.url === null);
+  // Ten of them survived as attachments on the project's README and are served from the app, so
+  // the banner counts what is shown and what is only listed rather than claiming all or nothing.
+  const missing = images.filter((image) => image.url === null).length;
+  const recovered = images.filter((image) => image.recovered).length;
+  const withheld = state === "ready" && missing > 0;
 
   return (
     <div className="space-y-5">
@@ -54,8 +57,9 @@ export function ImageGallery() {
         <p className="flex items-start gap-3 rounded-lg border border-border bg-surface p-5 text-sm">
           <Icon as={ImageOff} className="mt-0.5 shrink-0 text-muted" />
           <span>
-            The {images.length} captures the pen recorded are still listed below. Cloud Storage for Firebase no longer
-            serves stored files on this project&rsquo;s no-cost plan, so the pictures themselves cannot be shown.
+            The {images.length} captures the pen recorded are all listed below. Cloud Storage for Firebase no longer
+            serves stored files on this project&rsquo;s no-cost plan, so {missing} of them have no picture left to show.
+            {recovered > 0 && ` The other ${recovered} were recovered from the project's own documentation and are shown at the size that survived.`}
           </span>
         </p>
       )}
@@ -138,8 +142,16 @@ export function ImageGallery() {
             }}
           >
             {selected.url ? (
-              /* eslint-disable-next-line @next/next/no-img-element */
-              <img src={selected.url} alt={`Thermal capture, ${selected.fileName}`} className="max-h-[75vh] w-full bg-background object-contain" />
+              <>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={selected.url} alt={`Thermal capture, ${selected.fileName}`} className="max-h-[75vh] w-full bg-background object-contain" />
+                {selected.recovered && (
+                  <p className="px-1 pt-3 text-sm text-muted">
+                    Recorded on day {selected.day} at {selected.time}. Recovered from the project&rsquo;s own
+                    documentation, so it is shown at the size that survived.
+                  </p>
+                )}
+              </>
             ) : (
               <p className="grid min-h-48 place-items-center bg-background p-8 text-center text-sm text-muted">
                 Recorded on day {selected.day} at {selected.time}. The file is still in the bucket, but Cloud Storage for
