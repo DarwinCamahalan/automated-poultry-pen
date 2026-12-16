@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Design tokens. Dark is the default theme, light is the option. */
+:root {
+  /* Light option: GitHub-light neutrals with the original site's red, green and chart colours, darkened for contrast. */
+  --background: #f3f5f7;
+  --surface: #ffffff;
+  --surface-2: #eaeef2;
+  --border: #d0d7de;
+  --foreground: #1f2328;
+  --muted: #59636e;
+  --brand: #0b6cbd;
+  --on-brand: #ffffff;
+  --ok: #107100;
+  --warn: #8a6d00;
+  --danger: #b00000;
+  --cold: #0b6cbd;
+  --bulb: #9a7500;
+  --c-mlx: #d6335a;
+  --c-dht: #0b6cbd;
+  --c-hum: #0e8a8a;
+  --chart-grid: #dfe4ea;
+
+  /* Small text sitting on a 15% tint of its own accent (badges, day chips).
+     The accent itself is unchanged; only the lettering is deepened enough to
+     clear 4.5:1 on the worst surface it lands on. Measured, see CHANGES.md. */
+  --ok-on-tint: #0f6900;
+  --warn-on-tint: #715a00;
+  --danger-on-tint: #b00000;
+  --cold-on-tint: #095da3;
+  --brand-on-tint: #095da3;
+}
+
+.dark {
+  /* The original site's own colours: #0d1117, #161b22, #28313d, and its green, red, yellow and chart lines. */
+  --background: #0d1117;
+  --surface: #161b22;
+  --surface-2: #1e242d;
+  --border: #28313d;
+  --foreground: #f0f3f6;
+  --muted: #8b949e;
+  --brand: #35a2eb;
+  --on-brand: #0d1117;
+  --ok: #00de00;
+  --warn: #fffd58;
+  --danger: #ff2a2a;
+  --cold: #35a2eb;
+  --bulb: #fffd58;
+  --c-mlx: #ff6384;
+  --c-dht: #35a2eb;
+  --c-hum: #4bc0c0;
+  --chart-grid: #232b36;
+
+  /* Same idea the other way round: lifted just enough, hue kept. */
+  --ok-on-tint: #00de00;
+  --warn-on-tint: #fffd58;
+  --danger-on-tint: #ff6363;
+  --cold-on-tint: #44a9ec;
+  --brand-on-tint: #44a9ec;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+  --color-cold: var(--cold);
+  --color-bulb: var(--bulb);
+  --color-ok-on-tint: var(--ok-on-tint);
+  --color-warn-on-tint: var(--warn-on-tint);
+  --color-danger-on-tint: var(--danger-on-tint);
+  --color-cold-on-tint: var(--cold-on-tint);
+  --color-brand-on-tint: var(--brand-on-tint);
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+@keyframes fan-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes cover-slide {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@utility animate-pulse-ring { animation: pulse-ring 1.8s ease-out infinite; }
+@utility animate-fan-spin { animation: fan-spin 1.1s linear infinite; }
+@utility animate-cover-slide { animation: cover-slide 1.2s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

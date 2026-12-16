@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Poultry Monitoring System">
+  <rect width="512" height="512" rx="112" fill="#0d1117"/>
+  <!-- comb: three bumps, the MLX thermal pink -->
+  <circle cx="198" cy="166" r="36" fill="#ff6384"/>
+  <circle cx="250" cy="146" r="33" fill="#ff6384"/>
+  <circle cx="298" cy="168" r="29" fill="#ff6384"/>
+  <!-- wattle, under the beak -->
+  <circle cx="338" cy="334" r="28" fill="#ff6384"/>
+  <!-- head -->
+  <circle cx="240" cy="272" r="106" fill="#f0f3f6"/>
+  <!-- beak, the bulb yellow -->
+  <path d="M338 256 L420 284 L338 312 Z" fill="#fffd58"/>
+  <!-- eye -->
+  <circle cx="274" cy="246" r="19" fill="#0d1117"/>
+  <!-- live dot, the ON green -->
+  <circle cx="402" cy="400" r="38" fill="#00de00"/>
+</svg>
