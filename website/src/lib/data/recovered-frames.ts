@@ -16,8 +16,17 @@
  * recovered picture by name.
  */
 
-/** The full-size frame shown on the dashboard. Day 13 of the recorded cycle. */
-export const RECOVERED_LATEST = "/recovered/latest.jpg";
+/**
+ * The frame shown on the dashboard, day 14 at 04:56 AM.
+ *
+ * `latest.jpg` is the other option and is far larger, 784x600 against 256x200, because it was cut
+ * out of the dashboard screenshot rather than a gallery tile. It is not used: it was taken when
+ * the pen was almost uniformly cool, so it reads as a blue rectangle and shows none of what the
+ * camera is for. This one has the chicks in it as distinct red shapes against the bedding, which
+ * is the thing worth showing, so the detail lost to its size is worth paying. It is kept beside
+ * it in case a sharper frame is ever wanted over a more legible one.
+ */
+export const RECOVERED_LATEST = "/recovered/day-14---0456-am.jpg";
 
 const FRAMES: Record<string, string> = {
   "Day 13 - 07:10 AM.jpg": "/recovered/day-13---0710-am.jpg",

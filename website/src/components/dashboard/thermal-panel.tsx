@@ -32,11 +32,13 @@ export function ThermalPanel() {
       </CardHeader>
       <CardContent className="flex flex-1 flex-col gap-4">
         {/* A recovered frame is a fixed-size picture, so the box hugs it. Keeping the tall live
-            box around it letterboxed the frame into a band with dark space above and below. */}
+            box around it letterboxed the frame into a band with dark space above and below. The
+            width is capped as well: the frame is 256 pixels across, all the detail that survived,
+            and stretching it the full width of the panel turns the chicks into smears. */}
         <div
           className={
             recorded
-              ? "relative aspect-[4/3] w-full overflow-hidden rounded-md bg-background"
+              ? "relative mx-auto aspect-[4/3] w-full max-w-[520px] overflow-hidden rounded-md bg-background"
               : "relative aspect-[4/3] w-full overflow-hidden rounded-md bg-background lg:aspect-auto lg:min-h-[420px] lg:flex-1"
           }
         >
@@ -92,8 +94,9 @@ export function ThermalPanel() {
         </div>
         {recorded && (
           <p className="text-sm text-muted">
-            Day 13 of the recorded cycle. Cloud Storage for Firebase no longer serves this
-            project&rsquo;s stored files, so the frame is a copy kept with the app.
+            Day 14 of the recorded cycle, 04:56 AM. The chicks are the red shapes, the bedding is
+            the blue. Cloud Storage for Firebase no longer serves this project&rsquo;s stored files,
+            so the frame is a copy kept with the app.
           </p>
         )}
         <dl className="grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
