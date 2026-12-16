@@ -25,7 +25,8 @@ export interface StatusNode {
 export type Unsubscribe = () => void;
 
 export interface CapturedImage {
-  url: string;
+  /** null when the stored file itself cannot be served, see listCapturedImages. */
+  url: string | null;
   fileName: string;
   day: number;
   time: string;

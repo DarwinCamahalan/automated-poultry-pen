@@ -22,12 +22,19 @@ export function ChartsSection({ currentDay }: { currentDay: number | null }) {
   const day = choice === "today" ? currentDay : choice;
   const phase = day === null ? undefined : phaseForDay(day);
 
+  // "Today" is logged by the page itself into line_chart, and that only happens while a sensor
+  // is reporting. With the pen offline since 2023 that node is empty, so today falls back to the
+  // day of the recorded cycle the day tracker is on, which is the same data the Charts page shows.
   const data = useMemo(() => {
-    if (choice === "today") return today.points;
-    return history.find((h) => h.day === choice)?.points ?? [];
-  }, [choice, today.points, history]);
+    if (choice !== "today") return history.find((h) => h.day === choice)?.points ?? [];
+    if (today.points.length > 0) return today.points;
+    // The day tracker counts on from the 2023 start date, so it is usually past the recorded
+    // cycle; then the last day the cycle recorded is what there is to show.
+    const onDay = currentDay === null ? undefined : history.find((h) => h.day === currentDay);
+    return (onDay ?? history.at(-1))?.points ?? [];
+  }, [choice, today.points, history, currentDay]);
 
-  const ready = choice === "today" ? today.ready : !loading;
+  const ready = choice === "today" ? today.ready && !loading : !loading;
   const empty = ready && data.length === 0;
 
   return (

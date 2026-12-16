@@ -34,21 +34,27 @@ export function ThermalPanel() {
           ) : (
             <div className="grid size-full place-items-center text-sm text-muted">
               {failed ? (
-                <span className="flex items-center gap-2">
-                  <Icon as={ImageOff} /> No thermal frame available
+                <span className="flex max-w-xs flex-col items-center gap-2 px-6 text-center">
+                  <Icon as={ImageOff} />
+                  No thermal frame available. Cloud Storage for Firebase no longer serves stored files on this
+                  project&rsquo;s no-cost plan.
                 </span>
               ) : (
                 <Icon as={Loader2} className="animate-spin" aria-label="Loading thermal frame" />
               )}
             </div>
           )}
-          <span className="absolute left-3 top-3 flex items-center gap-2 rounded-md bg-black/65 px-2 py-1 font-mono text-xs font-semibold uppercase text-white">
-            <span className="relative flex size-2">
-              <span className="absolute inline-flex size-2 animate-pulse-ring rounded-full bg-red-400" />
-              <span className="relative inline-flex size-2 rounded-full bg-red-500" />
+          {/* A pulsing Live badge over a panel that has just said it has no frame reads as a fault
+              in the page, so it only appears while a frame is actually being served. */}
+          {url && !failed && (
+            <span className="absolute left-3 top-3 flex items-center gap-2 rounded-md bg-black/65 px-2 py-1 font-mono text-xs font-semibold uppercase text-white">
+              <span className="relative flex size-2">
+                <span className="absolute inline-flex size-2 animate-pulse-ring rounded-full bg-red-400" />
+                <span className="relative inline-flex size-2 rounded-full bg-red-500" />
+              </span>
+              Live
             </span>
-            Live
-          </span>
+          )}
           <AnimatePresence>
             {changing && (
               <motion.div

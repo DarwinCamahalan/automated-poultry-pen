@@ -92,10 +92,24 @@ export function useTodaySeries() {
       await Promise.all(writes);
     };
 
+    /**
+     * Nothing is written to the database unless a live sensor is actually reporting. The pen's
+     * Raspberry Pi stopped after 2023, so dht_sensor no longer exists; without this guard the
+     * page still cleared line_chart once a day and moved the marker in line_chart_meta, which
+     * is writing to a record nobody is adding to any more.
+     */
+    const sensorReporting = async () => {
+      const backend = await getBackend();
+      const dht = await backend.read<{ temperature?: number; humidity?: number }>("dht_sensor");
+      return dht?.temperature != null || dht?.humidity != null;
+    };
+
     const cycle = async () => {
       try {
-        await resetIfNewDay();
-        await logReading();
+        if (await sensorReporting()) {
+          await resetIfNewDay();
+          await logReading();
+        }
         await refresh();
       } catch (error) {
         console.error("Error updating today's chart:", error);

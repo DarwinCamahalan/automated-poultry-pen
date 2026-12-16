@@ -26,6 +26,10 @@ export function ImageGallery() {
 
   const pages = Math.max(1, Math.ceil(images.length / PER_PAGE));
   const visible = images.slice((page - 1) * PER_PAGE, page * PER_PAGE);
+  // The bucket still lists what the pen captured, but this project is on the no-cost plan that
+  // Cloud Storage for Firebase stopped serving files on, so the pictures themselves are refused.
+  // The capture record is real, so it is shown with the reason the pictures are missing.
+  const withheld = state === "ready" && images.length > 0 && images.every((image) => image.url === null);
 
   return (
     <div className="space-y-5">
@@ -46,6 +50,15 @@ export function ImageGallery() {
           <Icon as={ImageOff} className="text-danger" /> The images could not be loaded.
         </p>
       )}
+      {withheld && (
+        <p className="flex items-start gap-3 rounded-lg border border-border bg-surface p-5 text-sm">
+          <Icon as={ImageOff} className="mt-0.5 shrink-0 text-muted" />
+          <span>
+            The {images.length} captures the pen recorded are still listed below. Cloud Storage for Firebase no longer
+            serves stored files on this project&rsquo;s no-cost plan, so the pictures themselves cannot be shown.
+          </span>
+        </p>
+      )}
       {state === "ready" && images.length === 0 && (
         <p className="rounded-lg border border-dashed border-border p-10 text-center text-muted">No images have been captured yet.</p>
       )}
@@ -63,19 +76,27 @@ export function ImageGallery() {
                 }}
                 className="group block w-full cursor-pointer overflow-hidden rounded-lg border border-border bg-surface text-left transition-colors hover:border-muted"
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={image.url}
-                  alt={`Thermal capture, ${image.fileName.replace(/\.jpe?g$/i, "")}`}
-                  width={640}
-                  height={480}
-                  /* The top row is the largest thing painted on this page. Leaving it
-                     lazy made it the LCP element and held first paint back. */
-                  loading={index < ABOVE_FOLD ? "eager" : "lazy"}
-                  fetchPriority={index === 0 ? "high" : index < ABOVE_FOLD ? "auto" : "low"}
-                  decoding={index < ABOVE_FOLD ? "sync" : "async"}
-                  className="aspect-[4/3] w-full object-cover"
-                />
+                {image.url ? (
+                  /* eslint-disable-next-line @next/next/no-img-element */
+                  <img
+                    src={image.url}
+                    alt={`Thermal capture, ${image.fileName.replace(/\.jpe?g$/i, "")}`}
+                    width={640}
+                    height={480}
+                    /* The top row is the largest thing painted on this page. Leaving it
+                       lazy made it the LCP element and held first paint back. */
+                    loading={index < ABOVE_FOLD ? "eager" : "lazy"}
+                    fetchPriority={index === 0 ? "high" : index < ABOVE_FOLD ? "auto" : "low"}
+                    decoding={index < ABOVE_FOLD ? "sync" : "async"}
+                    className="aspect-[4/3] w-full object-cover"
+                  />
+                ) : (
+                  <div className="grid aspect-[4/3] w-full place-items-center gap-1 bg-background text-center">
+                    <Icon as={ImageOff} className="text-muted" />
+                    <span className="font-mono text-xs text-muted">Day {image.day}</span>
+                    <span className="font-mono text-xs text-muted">{image.time}</span>
+                  </div>
+                )}
                 <span className="block px-3 py-2 font-mono text-xs text-muted group-hover:text-foreground">{image.fileName}</span>
               </button>
             </li>
@@ -116,8 +137,15 @@ export function ImageGallery() {
               openedBy.current?.focus();
             }}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={selected.url} alt={`Thermal capture, ${selected.fileName}`} className="max-h-[75vh] w-full bg-background object-contain" />
+            {selected.url ? (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img src={selected.url} alt={`Thermal capture, ${selected.fileName}`} className="max-h-[75vh] w-full bg-background object-contain" />
+            ) : (
+              <p className="grid min-h-48 place-items-center bg-background p-8 text-center text-sm text-muted">
+                Recorded on day {selected.day} at {selected.time}. The file is still in the bucket, but Cloud Storage for
+                Firebase no longer serves it on this project&rsquo;s no-cost plan.
+              </p>
+            )}
           </DialogContent>
         )}
       </Dialog>

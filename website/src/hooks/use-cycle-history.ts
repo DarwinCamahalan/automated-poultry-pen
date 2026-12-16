@@ -21,11 +21,14 @@ type Listing<T> = Record<string, Record<string, T> | null> | Array<Record<string
 
 function days<T>(node: Listing<T> | null | undefined): Array<[number, Record<string, T>]> {
   if (!node) return [];
-  const entries = Array.isArray(node) ? node.map((v, i) => [String(i), v] as const) : Object.entries(node);
-  return entries
-    .filter(([, v]) => v && Number(entries[0]?.[0]) >= 0)
-    .map(([k, v]) => [Number(k), v as Record<string, T>] as [number, Record<string, T>])
-    .filter(([k]) => k >= 1)
+  // The database numbers the days from 1, so when Firebase decides a node looks like an array it
+  // hands back a sparse one whose index 0 is a hole rather than a value. Array.prototype.map skips
+  // holes, so reading the first entry off a mapped copy gave undefined and the whole cycle was
+  // thrown away. Object.entries skips the holes as well but keeps every real key, for an array and
+  // a plain object alike, which is the only difference that matters here.
+  return Object.entries(node)
+    .filter(([key, value]) => value && Number.isInteger(Number(key)) && Number(key) >= 1)
+    .map(([key, value]) => [Number(key), value as Record<string, T>] as [number, Record<string, T>])
     .sort((a, b) => a[0] - b[0]);
 }
 

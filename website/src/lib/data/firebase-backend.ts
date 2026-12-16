@@ -25,6 +25,13 @@ export function createFirebaseBackend(): Backend {
     latestImageUrl() {
       return getDownloadURL(storageRef(storage, "image_capture.jpg"));
     },
+    /**
+     * Listing the bucket still works, but Cloud Storage for Firebase stopped serving the files
+     * themselves on this project's no-cost plan, so every getDownloadURL answers 402. Letting that
+     * reject threw the whole list away and the page showed nothing at all. The record of what the
+     * pen captured is real and worth keeping, so a file that cannot be served comes back with a
+     * null url and the page says why rather than failing.
+     */
     async listCapturedImages() {
       const result = await listAll(storageRef(storage, "images_for_AI"));
       const items = await Promise.all(
@@ -33,7 +40,8 @@ export function createFirebaseBackend(): Backend {
           const day = fileName.match(/Day (\d+)/);
           const time = fileName.match(/(\d+:\d+\s[AP]M)/);
           if (!day || !time) return null;
-          return { url: await getDownloadURL(item), fileName, day: Number(day[1]), time: time[1] };
+          const url = await getDownloadURL(item).catch(() => null);
+          return { url, fileName, day: Number(day[1]), time: time[1] };
         }),
       );
       return items

@@ -41,7 +41,13 @@ export function Dashboard() {
   return (
     <MotionProvider>
       <div className="space-y-6">
-        <LiveBar connected={connected} lastUpdated={readings.lastUpdated} now={now} />
+        <LiveBar
+          connected={connected}
+          lastUpdated={readings.lastUpdated}
+          now={now}
+          recorded={readings.source === "recorded"}
+          recordedAt={readings.recordedAt}
+        />
         <AlertList alerts={alerts} allClear={!readings.loading} />
 
         <div className="grid gap-4 lg:grid-cols-[272px_minmax(0,1fr)_312px]">
@@ -51,7 +57,7 @@ export function Dashboard() {
           </div>
 
           <div className="order-2 grid content-start gap-4 md:grid-cols-3 lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:grid-cols-1">
-            <ClimateGauges day={readings.day} temperature={readings.temperature} humidity={readings.humidity} />
+            <ClimateGauges day={readings.day} temperature={readings.temperature} humidity={readings.humidity} recorded={readings.source === "recorded"} />
             <BodyTempCard bodyTemp={readings.bodyTemp} />
           </div>
 
